@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AgGridReact } from '@ag-grid-community/react';
-import type { ColDef, GetRowIdFunc, GridApi, GridReadyEvent, ValueFormatterParams } from '@ag-grid-community/core';
-import { Button } from '@mantine/core';
+import type { ColDef, GetRowIdFunc, GridApi, GridReadyEvent, ValueFormatterParams, SelectionChangedEvent } from '@ag-grid-community/core';
+import { Button, Group, Text, Badge } from '@mantine/core';
 import './App.css';
 import type { IBond } from './types';
 import { useCalculatedColumns } from './hooks/useCalculatedColumns';
 import { CalculatedColumnManager } from './components/CalculatedColumnManager';
+import { ScratchpadWindow } from './components/ScratchpadWindow';
 import { createExpressionValueGetter } from './utils/expressionUtils';
 
 // Formats number to 2 decimal places
@@ -59,6 +60,8 @@ export default function App() {
   const gridApiRef = useRef<GridApi<IBond> | null>(null);
   const [rowData, setRowData] = useState<IBond[]>([]);
   const [managerOpened, setManagerOpened] = useState(false);
+  const [scratchpads, setScratchpads] = useState<Array<{ id: string; selectedRows: IBond[] }>>([]);
+  const [selectedRows, setSelectedRows] = useState<IBond[]>([]);
 
   // Generate initial data
   useEffect(() => {
@@ -151,6 +154,23 @@ export default function App() {
     params.api.sizeColumnsToFit();
   }, []);
 
+  const onSelectionChanged = useCallback((event: SelectionChangedEvent) => {
+    const selectedRows = event.api.getSelectedRows();
+    setSelectedRows(selectedRows);
+  }, []);
+
+  const createScratchpad = useCallback(() => {
+    if (selectedRows.length > 1) {
+      const newScratchpad = {
+        id: `scratchpad_${Date.now()}`,
+        selectedRows: [...selectedRows]
+      };
+      setScratchpads(prev => [...prev, newScratchpad]);
+      // Clear selection after creating scratchpad
+      gridApiRef.current?.deselectAll();
+    }
+  }, [selectedRows]);
+
   // Required for transaction updates
   const getRowId = useMemo<GetRowIdFunc>(() => {
     return (params) => params.data.RecordId;
@@ -159,7 +179,26 @@ export default function App() {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
       <div style={{ padding: '8px' }}>
-        <Button onClick={() => setManagerOpened(true)}>Manage Calculated Columns</Button>
+        <Group>
+          <Button onClick={() => setManagerOpened(true)}>Manage Calculated Columns</Button>
+          {selectedRows.length > 1 && (
+            <>
+              <Badge size="lg" variant="light">
+                {selectedRows.length} rows selected
+              </Badge>
+              <Button 
+                onClick={createScratchpad}
+                variant="filled"
+                color="blue"
+              >
+                Create Scratchpad
+              </Button>
+            </>
+          )}
+          {selectedRows.length === 1 && (
+            <Text size="sm" c="dimmed">Select 2+ rows to create a scratchpad</Text>
+          )}
+        </Group>
       </div>
       <div className="ag-theme-quartz" style={{ flex: 1, width: '100%' }}>
         <AgGridReact<IBond>
@@ -168,6 +207,8 @@ export default function App() {
           defaultColDef={defaultColDef}
           onGridReady={onGridReady}
           getRowId={getRowId}
+          rowSelection="multiple"
+          onSelectionChanged={onSelectionChanged}
           pagination
           paginationPageSize={500}
           paginationPageSizeSelector={[10, 100, 500, 1000]}
@@ -184,6 +225,16 @@ export default function App() {
           sampleRow={rowData[0]}
         />
       )}
+      
+      {scratchpads.map(scratchpad => (
+        <ScratchpadWindow
+          key={scratchpad.id}
+          id={scratchpad.id}
+          selectedRows={scratchpad.selectedRows}
+          allRowData={rowData}
+          onClose={() => setScratchpads(prev => prev.filter(s => s.id !== scratchpad.id))}
+        />
+      ))}
     </div>
   );
 }

@@ -20,6 +20,9 @@ importers:
       '@ag-grid-community/styles':
         specifier: ^32.3.9
         version: 32.3.9
+      '@ag-grid-enterprise/menu':
+        specifier: ^32.3.9
+        version: 32.3.9
       '@emotion/react':
         specifier: ^11.14.0
         version: 11.14.0(@types/react@19.1.10)(react@19.1.1)
@@ -114,6 +117,21 @@ packages:
 
   '@ag-grid-community/styles@32.3.9':
     resolution: {integrity: sha512-uPNR5EXeQqAIC0gohmY7CJ97cTIA/JtNSqAUzJ8AdVZcz4dbk9JJIl9DRFUYL+qWhMY+fUSTw2a+Yi6aOGSs8A==}
+
+  '@ag-grid-enterprise/column-tool-panel@32.3.9':
+    resolution: {integrity: sha512-+IlSh7EkTbBUSMF0IPqyix/Aogq7cjZDOvu0CQLZCmfZYuh4THoh5czrc+nk98V0b0nXxTopnvuuzfvfkInBsg==}
+
+  '@ag-grid-enterprise/core@32.3.9':
+    resolution: {integrity: sha512-1iqtkoOdg/idVWLa8Dq6lfJOjajSkw8Z/MWFmDQTYgfhf2D/IZ9ECEo0BmU3fv42yjc7xIB8eLUIJsQ/UzZHXw==}
+
+  '@ag-grid-enterprise/menu@32.3.9':
+    resolution: {integrity: sha512-VadvCnvZo3OXvEFEMOhcVtGBFdPmI0lPJBEHwujuEQInauXv2cNoswRjGMbBBitJsOzqU9i55Ev+6CJ3SPalYQ==}
+
+  '@ag-grid-enterprise/row-grouping@32.3.9':
+    resolution: {integrity: sha512-uvjuXp/B5jHTAf5v2y/v7R+/yZ8g8Y0YUaxOnapIAqRfqn7PdHqSk1RQySsz0pfLSWzNDWdag494VKRdO/3J+A==}
+
+  '@ag-grid-enterprise/side-bar@32.3.9':
+    resolution: {integrity: sha512-sZbB/RSnuZzDk5Y3WRTc0QB2EjsCF6nvsl8fAnZz++UN3demYjNy6FLr0MWCtKe10dM7HbONC63gkW0qB6l7NA==}
 
   '@ampproject/remapping@2.3.0':
     resolution: {integrity: sha512-30iZtAPgz+LTIYoeivqYo853f02jBYSd5uGnGpkFV0M3xOt9aN73erkgYAmZU43x4VfqcnLxW9Kpg3R5LC4YYw==}
@@ -2060,6 +2078,33 @@ snapshots:
       react-dom: 19.1.1(react@19.1.1)
 
   '@ag-grid-community/styles@32.3.9': {}
+
+  '@ag-grid-enterprise/column-tool-panel@32.3.9':
+    dependencies:
+      '@ag-grid-community/core': 32.3.9
+      '@ag-grid-enterprise/core': 32.3.9
+      '@ag-grid-enterprise/row-grouping': 32.3.9
+      '@ag-grid-enterprise/side-bar': 32.3.9
+
+  '@ag-grid-enterprise/core@32.3.9':
+    dependencies:
+      '@ag-grid-community/core': 32.3.9
+
+  '@ag-grid-enterprise/menu@32.3.9':
+    dependencies:
+      '@ag-grid-community/core': 32.3.9
+      '@ag-grid-enterprise/column-tool-panel': 32.3.9
+      '@ag-grid-enterprise/core': 32.3.9
+
+  '@ag-grid-enterprise/row-grouping@32.3.9':
+    dependencies:
+      '@ag-grid-community/core': 32.3.9
+      '@ag-grid-enterprise/core': 32.3.9
+
+  '@ag-grid-enterprise/side-bar@32.3.9':
+    dependencies:
+      '@ag-grid-community/core': 32.3.9
+      '@ag-grid-enterprise/core': 32.3.9
 
   '@ampproject/remapping@2.3.0':
     dependencies:
